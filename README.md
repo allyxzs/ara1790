@@ -1,6 +1,5 @@
 # ARA 1790 — MoveBreak Arena
 
-[![CI](https://github.com/allyxzs/ara1790/actions/workflows/ci.yml/badge.svg)](https://github.com/allyxzs/ara1790/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-a3e635.svg)](LICENSE)
 
 **English** · [Português](README.pt-BR.md) · [Español](README.es.md)
@@ -40,7 +39,7 @@ Real tests with Node's built-in runner, no dependencies:
 npm test
 ```
 
-13 tests cover the break planner, scoring, target placement/lifetime, goal progress, stats merging, and the i18n contract: every string exists, is non-empty, keeps the same placeholders and stays short enough for mobile in **all three languages**. CI runs the same suite plus syntax checks on every push to `main`.
+13 tests cover the break planner, scoring, target placement/lifetime, goal progress, stats merging, and the i18n contract: every string exists, is non-empty, keeps the same placeholders and stays short enough for mobile in **all three languages**. A GitHub Actions workflow for the same suite is ready in `.github/workflows/ci.yml` in the project folder; it needs to be added through the GitHub web UI once, because the publishing integration cannot write workflow files.
 
 ## Generate PNG/GIF previews
 

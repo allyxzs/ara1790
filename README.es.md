@@ -1,6 +1,5 @@
 # ARA 1790 — Arena MoveBreak
 
-[![CI](https://github.com/allyxzs/ara1790/actions/workflows/ci.yml/badge.svg)](https://github.com/allyxzs/ara1790/actions/workflows/ci.yml)
 [![Licencia: MIT](https://img.shields.io/badge/License-MIT-a3e635.svg)](LICENSE)
 
 [English](README.md) · [Português](README.pt-BR.md) · **Español**
@@ -40,7 +39,7 @@ Pruebas reales con el runner integrado de Node, sin dependencias:
 npm test
 ```
 
-13 pruebas cubren el planificador de pausas, la puntuación, la posición/duración de los objetivos, el progreso de la meta, la combinación de estadísticas y el contrato i18n: cada texto existe, no está vacío, mantiene los mismos marcadores y se mantiene corto para el móvil en los **tres idiomas**. CI ejecuta la misma suite y comprobaciones de sintaxis en cada push a `main`.
+13 pruebas cubren el planificador de pausas, la puntuación, la posición/duración de los objetivos, el progreso de la meta, la combinación de estadísticas y el contrato i18n: cada texto existe, no está vacío, mantiene los mismos marcadores y se mantiene corto para el móvil en los **tres idiomas**. Un workflow de GitHub Actions para la misma suite está listo en `.github/workflows/ci.yml` en la carpeta del proyecto; debe añadirse una vez desde la interfaz web de GitHub, porque la integración de publicación no escribe archivos de workflow.
 
 ## Generar capturas PNG/GIF
 
