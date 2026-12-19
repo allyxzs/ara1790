@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARA 1790 — MoveBreak Arena</title>
+  <meta name="description" content="ARA 1790 MoveBreak Arena: guided movement breaks and a reaction game. English, Portuguese and Spanish. Local-first, no account." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/logo.svg" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="ARA 1790 logo" class="logo" />
+      <div>
+        <h1 data-i18n="title">ARA 1790 — MoveBreak Arena</h1>
+        <p data-i18n="tagline">Move, play, repeat.</p>
+      </div>
+    </div>
+    <label class="lang-picker">
+      <span data-i18n="language">Language</span>
+      <select id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="pt-BR">Português</option>
+        <option value="es">Español</option>
+      </select>
+    </label>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button id="tabBreakBtn" class="tab active" type="button" data-i18n="tabBreak">Movement break</button>
+    <button id="tabGameBtn" class="tab" type="button" data-i18n="tabGame">Reaction game</button>
+    <button id="tabProgressBtn" class="tab" type="button" data-i18n="tabProgress">My progress</button>
+  </nav>
+
+  <main class="container">
+    <section id="panelBreak" class="panel">
+      <p class="intro" data-i18n="breakIntro"></p>
+      <div class="length-row" role="group" aria-label="Break length">
+        <button class="chip length-chip active" type="button" data-seconds="60" data-i18n="minutes1">1 minute</button>
+        <button class="chip length-chip" type="button" data-seconds="180" data-i18n="minutes3">3 minutes</button>
+        <button class="chip length-chip" type="button" data-seconds="300" data-i18n="minutes5">5 minutes</button>
+      </div>
+      <div class="stage">
+        <div id="mover" class="mover" aria-hidden="true">
+          <div class="mover-head"></div>
+          <div class="mover-body"></div>
+          <div class="mover-arm left"></div>
+          <div class="mover-arm right"></div>
+          <div class="mover-leg left"></div>
+          <div class="mover-leg right"></div>
+        </div>
+        <p id="exerciseLabel" class="exercise-label"></p>
+        <p id="exerciseCount" class="exercise-count"></p>
+        <p id="breakTimer" class="big-timer">1:00</p>
+        <div class="progress-track"><div id="breakProgress" class="progress-fill"></div></div>
+      </div>
+      <div class="actions">
+        <button id="breakStartBtn" class="btn-primary" type="button" data-i18n="start">Start</button>
+        <button id="breakResetBtn" class="btn-secondary" type="button" data-i18n="reset">Reset</button>
+      </div>
+    </section>
+
+    <section id="panelGame" class="panel hidden">
+      <p class="intro" data-i18n="gameIntro"></p>
+      <div class="hud">
+        <div class="hud-item"><span data-i18n="score">Score</span><strong id="gameScore">0</strong></div>
+        <div class="hud-item"><span data-i18n="combo">Combo</span><strong id="gameCombo">x0</strong></div>
+        <div class="hud-item"><span data-i18n="time">Time</span><strong id="gameTime">0:30</strong></div>
+        <div class="hud-item"><span data-i18n="best">Best</span><strong id="gameBest">0</strong></div>
+      </div>
+      <div id="arena" class="arena">
+        <button id="target" class="target hidden" type="button" aria-label="Target"></button>
+        <p id="arenaMessage" class="arena-message"></p>
+      </div>
+      <div class="actions">
+        <button id="gameStartBtn" class="btn-primary" type="button" data-i18n="gameStart">Start game</button>
+      </div>
+    </section>
+
+    <section id="panelProgress" class="panel hidden">
+      <p class="intro" data-i18n="progressIntro"></p>
+      <div class="hud">
+        <div class="hud-item"><span data-i18n="todayMinutes">Minutes today</span><strong id="statToday">0</strong></div>
+        <div class="hud-item"><span data-i18n="totalMinutes">Total minutes</span><strong id="statTotal">0</strong></div>
+        <div class="hud-item"><span data-i18n="breaksDone">Breaks completed</span><strong id="statBreaks">0</strong></div>
+        <div class="hud-item"><span data-i18n="best">Best</span><strong id="statBest">0</strong></div>
+      </div>
+      <p id="goalLabel" class="goal-label"></p>
+      <div class="progress-track"><div id="goalProgress" class="progress-fill goal"></div></div>
+      <p id="goalMessage" class="goal-message"></p>
+      <div class="actions">
+        <button id="clearDataBtn" class="btn-secondary" type="button" data-i18n="clearData">Clear my data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">ARA 1790 · Sport, Game &amp; Movement family · Local-first, no account, no telemetry.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

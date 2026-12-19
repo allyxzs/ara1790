@@ -1,0 +1,1 @@
+{"description":"ARA 1790 — MoveBreak Arena: guided movement breaks and a reaction game. English, Portuguese and Spanish. Local-first, no account.","license":"MIT","name":"ara1790","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test tests/logic.test.mjs tests/i18n.test.mjs"},"type":"module","version":"1.0.0"}

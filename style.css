@@ -1,0 +1,149 @@
+/* ARA 1790 — MoveBreak Arena
+   Own identity: night arena, lime energy, orange heat, geometric mover. */
+:root {
+  --bg: #10131f;
+  --panel: #1a1f33;
+  --panel-2: #232a47;
+  --lime: #a3e635;
+  --orange: #fb923c;
+  --cyan: #22d3ee;
+  --text: #f4f6ff;
+  --muted: #a7b0d0;
+  --border: #39406b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1100px 520px at 50% -120px, #2b3560, var(--bg));
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+.topbar {
+  max-width: 860px; margin: 0 auto; padding: 22px 20px 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { width: 58px; height: 58px; }
+.brand h1 { margin: 0; font-size: clamp(20px, 4vw, 28px); letter-spacing: 0.4px; }
+.brand p { margin: 2px 0 0; color: var(--muted); max-width: 520px; }
+.lang-picker { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+.lang-picker select {
+  background: var(--panel-2); color: var(--text); border: 2px solid var(--border);
+  border-radius: 10px; padding: 8px 10px; font: inherit; cursor: pointer;
+}
+.tabs {
+  max-width: 860px; margin: 14px auto 0; padding: 0 20px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.tab {
+  border: 2px solid var(--border); background: var(--panel); color: var(--muted);
+  padding: 10px 16px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.tab.active { background: var(--lime); color: #1a2e05; border-color: var(--lime); }
+.container { max-width: 860px; margin: 0 auto; padding: 16px 20px 34px; }
+.panel {
+  background: var(--panel); border: 2px solid var(--border); border-radius: 20px;
+  padding: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+.hidden { display: none !important; }
+.intro { color: var(--muted); margin-top: 0; }
+.length-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.chip {
+  border: 2px solid var(--border); background: var(--panel-2); color: var(--text);
+  padding: 9px 15px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.chip.active { background: var(--orange); color: #431407; border-color: var(--orange); }
+.stage { text-align: center; padding: 8px 0 4px; }
+.exercise-label { font-size: clamp(22px, 5vw, 32px); font-weight: 800; margin: 14px 0 0; min-height: 1.3em; }
+.exercise-count { color: var(--muted); margin: 2px 0 0; min-height: 1.4em; }
+.big-timer { font-size: clamp(44px, 10vw, 68px); font-weight: 900; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.progress-track { height: 14px; background: #0c0f1a; border: 2px solid var(--border); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--lime), var(--cyan)); transition: width 0.25s linear; }
+.progress-fill.goal { background: linear-gradient(90deg, var(--orange), var(--lime)); }
+.actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+.btn-primary, .btn-secondary {
+  border-radius: 12px; padding: 13px 24px; font: inherit; font-weight: 800; cursor: pointer; border: 2px solid transparent;
+}
+.btn-primary { background: var(--lime); color: #1a2e05; }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+
+/* The geometric mover: head, body, arms, legs — animated per exercise. */
+.mover { position: relative; width: 120px; height: 150px; margin: 0 auto; }
+.mover-head {
+  position: absolute; left: 42px; top: 0; width: 36px; height: 36px;
+  border-radius: 50%; background: var(--orange);
+}
+.mover-body {
+  position: absolute; left: 48px; top: 40px; width: 24px; height: 56px;
+  border-radius: 12px; background: var(--lime);
+}
+.mover-arm, .mover-leg { position: absolute; width: 13px; border-radius: 8px; transform-origin: top center; }
+.mover-arm { top: 46px; height: 52px; background: var(--cyan); }
+.mover-arm.left { left: 34px; transform: rotate(24deg); }
+.mover-arm.right { right: 34px; transform: rotate(-24deg); }
+.mover-leg { top: 94px; height: 54px; background: var(--orange); }
+.mover-leg.left { left: 44px; transform: rotate(10deg); }
+.mover-leg.right { right: 44px; transform: rotate(-10deg); }
+
+.mover.ex-jumping { animation: jump 0.55s ease-in-out infinite alternate; }
+.mover.ex-jumping .mover-arm.left { animation: armUpL 0.55s ease-in-out infinite alternate; }
+.mover.ex-jumping .mover-arm.right { animation: armUpR 0.55s ease-in-out infinite alternate; }
+.mover.ex-squats { animation: squat 1.1s ease-in-out infinite; }
+.mover.ex-circles .mover-arm.left { animation: circleL 0.9s linear infinite; }
+.mover.ex-circles .mover-arm.right { animation: circleR 0.9s linear infinite; }
+.mover.ex-march .mover-leg.left { animation: marchL 0.5s ease-in-out infinite alternate; }
+.mover.ex-march .mover-leg.right { animation: marchR 0.5s ease-in-out infinite alternate; }
+.mover.ex-side { animation: sideStep 0.8s ease-in-out infinite alternate; }
+.mover.ex-stretch { animation: stretch 1.6s ease-in-out infinite alternate; }
+.mover.ex-rest { animation: breathe 2.2s ease-in-out infinite alternate; opacity: 0.85; }
+
+@keyframes jump { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+@keyframes armUpL { from { transform: rotate(24deg); } to { transform: rotate(150deg); } }
+@keyframes armUpR { from { transform: rotate(-24deg); } to { transform: rotate(-150deg); } }
+@keyframes squat { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(16px) scaleY(0.86); } }
+@keyframes circleL { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes circleR { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes marchL { from { transform: rotate(10deg); } to { transform: rotate(-34deg); } }
+@keyframes marchR { from { transform: rotate(-10deg); } to { transform: rotate(34deg); } }
+@keyframes sideStep { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+@keyframes stretch { from { transform: scaleY(1); } to { transform: scaleY(1.09) translateY(-5px); } }
+@keyframes breathe { from { transform: scale(1); } to { transform: scale(1.04); } }
+
+.hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.hud-item { background: var(--panel-2); border: 2px solid var(--border); border-radius: 14px; padding: 10px; text-align: center; }
+.hud-item span { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.hud-item strong { font-size: 24px; font-variant-numeric: tabular-nums; }
+.arena {
+  position: relative; height: 380px; border-radius: 18px; overflow: hidden;
+  background:
+    radial-gradient(420px 200px at 50% 0%, rgba(163,230,53,0.16), transparent),
+    linear-gradient(180deg, #232a47, #141830);
+  border: 2px solid var(--border);
+  touch-action: manipulation;
+}
+.target {
+  position: absolute; width: 64px; height: 64px; border-radius: 50%;
+  border: 5px solid #fff; cursor: pointer; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #fff 0 18%, var(--orange) 19% 45%, var(--lime) 46% 72%, #1a2e05 73% 100%);
+  animation: targetPop 0.16s ease-out;
+}
+@keyframes targetPop { from { scale: 0.4; } to { scale: 1; } }
+.arena-message {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 20px; font-size: clamp(19px, 4vw, 26px); font-weight: 800; margin: 0;
+  pointer-events: none;
+}
+.goal-label { font-weight: 800; margin-bottom: 8px; }
+.goal-message { color: var(--lime); font-weight: 700; min-height: 1.4em; }
+footer { max-width: 860px; margin: 0 auto; padding: 0 20px 34px; text-align: center; color: var(--muted); font-size: 14px; }
+@media (max-width: 620px) {
+  .hud { grid-template-columns: repeat(2, 1fr); }
+  .arena { height: 320px; }
+  .panel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mover, .mover * { animation: none !important; }
+}
